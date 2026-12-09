@@ -1,0 +1,343 @@
+\documentclass[a4paper,twoside]{article}
+
+\usepackage{epsfig}
+\usepackage{subcaption}
+\usepackage{calc}
+\usepackage{amssymb}
+\usepackage{amstext}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{multicol}
+\usepackage{pslatex}
+\usepackage{apalike}
+\usepackage{algorithm2e}
+\usepackage[bottom]{footmisc}
+\usepackage{url}
+%\usepackage{xurl}
+\usepackage{SCITEPRESS}     % Please add other packages that you may need BEFORE the SCITEPRESS.sty package.
+%\usepackage[hidelinks,dvipdfmx]{hyperref}
+%\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+\title{Synthetic data preparation toward Workshop Design for intergenerational AI literacy}
+\author{\authorname{Yuko Murakami\sup{1}, Yuko Murakami\sup{2}, Takeo Tatsumi\sup{3}, and Tomohiro Inagaki\sup{2}}}
+\affiliation{\sup{1}Graduate School of Artificial Intelligence and Science, Rikkyo University, Toshima, Tokyo, Japan}
+\affiliation{\sup{2}Information Media Center, Hiroshima University, Hiroshima, Japan}
+\affiliation{\sup{3}Open University Japan, Chiba, Japan}
+\email{yukoim@rikkyo.ac.jp, \{inagaki, yuk0mura\}@hiroshima-u.ac.jp, ttmtko@ouj.ac.jp}
+
+\keywords{Intergenerational AI literacy, AI supported personal narratives, Taxonomy of misinformation, synthetic data}
+
+\abstract{This paper aims to examine criteria of synthetic data quality toward AI literacy workshops. The workshops are designed to promote intergenerational dialogues among the elderly and undergraduate students, as well as intercultural discussion based on Japanese history. In the design, the workshops consist of three stages: story telling by the elderly, critical examination by students, and AI literacy and historical reflection for the elderly. Synthetic data is given to groups of the elderly in the first session as the subject of critical thinking and AI literacy to examine trustworthiness, as well as instructions by example to ask what sort of narratives are intended to be offered. The narratives from the first session will be presented to participants of student workshops to learn how to examine ego-documents on Japanese culture and history. The synthetic data is generated based on personas of Japanese venues of intended workshops extracted from the NVIDIA Nemotron Personas Japan dataset. Synthetic narratives are then generated based on the extracted synthetic-persona dataset, with archives of national and municipal governments used as references for historical facts.}
+
+\onecolumn 
+\maketitle 
+\normalsize 
+\setcounter{footnote}{0} \vfill
+
+\section{\uppercase{Introduction}}
+\label{sec:hiroshima-case}
+
+\subsection{A Paradigmatic Case in Question: Display in Hiroshima Memorial Museum}
+Hiroshima Memorial Museum is established in 1955, ten years after the first nuclear attack in the history. In Hiroshima City then, military facilities were concentrated. The museum is built near the hypocenter, former the heart of downtown Hiroshima. It is the first public display of atomic bomb materials, including debris collected by Shogo Nagaoka, a local geological scientist. 
+
+The current exhibition displays utilize advanced digital media to offer an immersive visual experience. Through a 90-second projection mapping program powered by six digital projectors, as well as digital slide shows highlighting historical topics like "Hiroshima's Road to Recovery," the museum seamlessly integrates archival footage into its physical space. Additionally, pre-bombing cityscape and everyday life—such as moving boats, streetcars, and summer soundscapes—are digitally recreated from historical photo cards, maps, and oral testimonies, while interactive media tables allow visitors to browse digital archives and survivor stories.
+
+Looking forward, the development of generative AI (GAI) applications aims to significantly enhance educational engagement. In collaboration with Hiroshima City University, efforts are underway to expand the collection database and upgrade search systems\cite{hiroshima-2024}. Furthermore, GAI technology is being leveraged to generate 3D videos from recorded interviews, bringing survivor testimonies to life with unprecedented vividness\cite{hiroshima-2025}.
+
+It should be noticed that GAI-reconstructed survivor testimonies may cause severe institutional risks of epistemic flattening, non-consensual data commodification, automated homogenization, and the erosion of primary historical evidence. 
+
+This paper, motivated by the Hiroshima case, focus on preservation of local narratives, protected from distortion and erosion. GAI is one of the targets but human beings often commit ourselves to misrepresent historical events both through mistakes and by intension. Thus, it is demanded to develop training methods to enhance literacy of historical narratives, both human and GAI generated or supported. Ego-documents such as narratives, interview, diaries and other representations of personal experiences should be read and interpreted adequately with external references. GAI-outputs should be governed by the principles in the next section for ethics and sustainability of local cultures. Such considerations should not be isolated, but are to integrated with technical improvements to mitigate such risks. 
+
+To ground the intervention within rigorous ethical and governance paradigms, this study integrates two complementary sets of data stewardship principles—FAIR and CARE—alongside the OECD PISA 2029 Media and Artificial Intelligence Literacy (MAIL)\cite{PISA2029} draft framework. 
+
+\section{\uppercase{Principles of AI usages in local memories}}
+In traditional archival institutions and digital repositories, data management routinely adheres to the FAIR principles (Findable, Accessible, Interoperable, Reusable)\cite{FAIR}. 
+
+However, when applied un-critically to personal, historical, or community testimonies, FAIR metrics prioritize technical discoverability and open data extraction over contextual consent, factual integrity, and cultural dignity. To counteract these limitations, this study incorporates the CARE Principles for Indigenous Data Governance (Collective Benefit, Authority to Control, Responsibility, Ethics)\cite{GIDA-CARE}, extending their application to senior communities and local historical archives.
+
+Data management in memory institutions should comply with the complementary two set of principles: the FAIR (Findable, Accessible, Interoperable, Reusable)\cite{FAIR} and CARE (Collective Benefit, Authority to Control, Responsibility, Ethics)\cite{GIDA-CARE} principles. They represent two foundational, complementary frameworks in modern data governance and Indigenous Data Sovereignty. While FAIR principles focus on optimizing technical data management, interoperability, and stewardship, CARE principles introduce a human- and purpose-centric dimension to ensure data systems respect collective rights, self-determination, and community ethics.
+
+\subsection{The FAIR Principles: Technical and Data-Centric Focus}
+First formulated to advance open science and efficient digital data stewardship, the FAIR principles provide a comprehensive technical blueprint for managing digital assets. They treat data as a valuable resource to be shared, processed, and integrated seamlessly across systems and institutions:
+\begin{itemize}
+    \item Findable: Data and its accompanying metadata should be easy for both human users and automated computer algorithms to discover. This requires assigning persistent identifiers (such as DOIs) and embedding rich, searchable metadata records.
+    \item Accessible: Datasets must be retrievable via standardized, open, and secure communication protocols. Access conditions should be clearly defined, specifying how data can be queried or retrieved under appropriate authorization mechanisms.
+    \item Interoperable: Data should utilize shared vocabularies, formal knowledge representations, and standardized schemas. This allows datasets to be automatically combined and processed alongside other systems, software tools, and workflows.
+    \item Reusable: Data must be thoroughly documented with clear usage licenses, precise operational attributes, and detailed provenance. This ensures future researchers and applications can re-purpose datasets accurately and with confidence.
+\end{itemize}
+
+Despite their success in promoting technical efficiency, the FAIR principles fundamentally view data as a neutral commodity. They do not address historical power imbalances, non-consensual data collection, or the collective rights of the communities from which data originates.
+
+\subsection{The CARE Principles: Human- and Purpose-Centric Governance}
+To address these critical governance gaps, the Global Indigenous Data Alliance (GIDA) established the CARE principles in 2019. It is already implemented in IEEE standard 2890. The CARE shifts the emphasis from technical mechanisms to collective human rights, ethical responsibility, and community self-determination:
+Collective Benefit: Data ecosystems and research activities must be intentionally designed to enable Indigenous communities to derive tangible value, support local capacity building, and promote equitable social outcomes.
+Authority to Control: Recognizes the inherent right of Indigenous Peoples to govern how data concerning their land, resources, and heritage is collected, managed, shared, and reused, directly upholding tribal self-determination.
+Responsibility: Individuals and institutions working with Indigenous data bear a strict obligation to establish reciprocal relationships, enhance local technical skills, and demonstrate how data applications align with community priorities.
+Ethics: Mandates that community rights, cultural representation, and holistic well-being are prioritized throughout every stage of the data lifecycle, preventing collective harm and protecting traditional knowledge.
+
+\subsection{The Interplay: A Dual Framework for Ethical Governance}
+
+Rather than operating in conflict, FAIR and CARE are designed to be implemented together as a dual framework. Applying FAIR without CARE risks enabling "unethical data reuse," where datasets are technically accessible but shared without proper consent or community benefit. Conversely, applying CARE without FAIR can result in technical silos that restrict a community's ability to utilize its own data effectively. By adopting both frameworks—summarized by the international initiative \#BeFAIRandCARE—data custodians can ensure systems achieve technical excellence while remaining ethically grounded in social justice and collective governance.
+
+%\subsection{Examination of the Hiroshima case}
+
+%To come. Examine the case with the CARE/FAIR principles
+
+\subsection{AI literacy education in the  OECD PISA 2029 draft}
+
+The OECD PISA is designed to evaluate skills and knowledge of fifteen-year-old students worldwide every three years. Reading, mathematics, and science literacy—focusing on real-world application and problem-solving rather than rote memorization of specific school curricula.
+The OECD PISA 2029 (under drafting)\cite{PISA2029} will add the Media and Artificial Intelligence Literacy (MAIL) assessment framework mphasizes ethical thinking, critical evaluation, and collaborative creation—the proposed model translates governance theory into actionable evaluator competencies. Non-datafication and critical refusal are rendered structured, skilled judgments rather than passive non-participation. Participants learn to systematically categorize information distortions, evaluate statement reliability using explicit trigger thresholds, and execute calibrated decision-making options (Permit, Constrain, Refuse) anchored by a four-criterion verification rubric.
+
+\section{Research Question}
+
+This whole study investigates the systemic design principles and educational efficacy of the intergenerational AI literacy model across four years of development and empirical testing. The overarching research question asks: How does intergenerational collaborative learning between older adults and university students influence the cultivation of critical and proactive AI information literacy, evidence verification abilities, statement reliability evaluation, and autonomous agency for both generations?
+To address this core question, five specific sub-objectives structure the research implementation:
+\begin{enumerate}
+    \item To develop the Senior Media and AI Literacy (S-MAIL) scale to comprehend AI information literacy among older adults across multiple dimensions, designing pre- and post-test assessments that include self-evaluation scales, artifact rubrics, behavioral logs, statement reliability evaluation, and self-reflection on judgment rationale. In particular, the study investigates how editing and revising generative AI outputs based on personal experience and memory relate to evidence verification, reliability evaluation, and rationale explanation.
+    \item To develop an information literacy evaluation scale for older adults to measure their ability to search for information in daily life, evaluate the reliability of statements and texts, recognize deceptive expressions, and explain their judgment rationale. This scale targets messages, advertisements, solicitations, daily news, and local information beyond generative AI contexts, evaluating evidence verification, source checking, judgment suspension, reliability appraisal, and explainable reasoning.
+    \item To design a three-part workshop-style learning activity in which older adults create content containing accurate information and intentionally embedded mis-information using generative AI support, university students deliberate and judge authenticity, and results are returned to older adults for reflection.
+    \item To construct a learning design where older adults and university students exchange artifacts, judgment rationales, verification results, and mutual comments across the three sessions, promoting learning motivation, peer feedback, and critical examination of mis-information.
+    \item To examine educational effects and design principles of intergenerational AI literacy models through comparative trials presenting content created by Japanese older adults to university students in Japan and France, utilizing the S-MAIL scale, senior information literacy scales, behavioral logs, artifact evaluations, and university student information literacy metrics adapted from the PISA reading literacy framework.
+
+\end{enumerate}
+Through these efforts, the project integrates evaluation scale/task development with workshop curriculum/lesson plan/support tool development. The evaluation component establishes the S-MAIL scale, senior information literacy scale, deceptive expression evaluation tasks, and PISA-adapted university student information literacy tasks. The curriculum development component creates mixed-authenticity content built with generative AI assistance, student deliberation materials, ego-document instructional tools, reflection guides, and translated/checked materials for cross-national comparison.
+
+
+\section{Taxonomy of misinformation}
+Conceptual Mapping and Taxonomy of "Bad Information"
+Hallucinations by GAI have been observed for years. A typical classification of hallucinations is:
+Probabilistic Hallucination: Foundation models generate text by predicting statistically probable token sequences rather than verifying primary archival records. When queried on events thinly represented in pre-training data, models invent unverified names, dates, and causal sequences, presenting synthetic fabrications as historical records.
+Epistemic Flattening and Vocabulary Standardization: Models translate localized cultural concepts, regional dialects, and specific historical terminology into standardized vocabulary aligned with dominant platform training data. Nuanced local terms lose their contextual meaning and are replaced by generic expressions that misrepresent regional historical realities.
+Dependence on Commercial Platform Defaults: Delegating summarization and translation to commercial cloud platforms shifts interpretive authority from local memory communities to external corporate vendors, exposing local records to systematic re-narration.
+Synthetic Data and Fabrication: Interactive chatbots imitating deceased survivors, first-person synthetic dialogues, and AI-reconstructed audio or visual media introduce artificial fabrications into educational environments. These fabrications blur the boundary between primary historical sources and algorithmic simulations, compromising public trust in historical evidence.  
+When applied to ego-documents, GAI may standardize the narratives:
+Training-Data Asymmetry: Pre-training corpora over-represent major languages and public digitized records while under-representing local oral histories. Model outputs structurally omit localized facts and skew summaries toward dominant platform data.
+Algorithmic Flattening of Ego-Documents: Oral testimonies, personal diaries, and letters function historiographically as "ego-documents"—sources defined by subjective positionality, emotional cadence, temporal wavering, and contextual silences. Standard data cleaning and model alignment algorithms treat these qualitative features as data noise or inconsistency, systematically smoothing the narrator's voice and altering the evidentiary nature of the record.
+
+To provide participants with clear mental models without resorting to technical jargon, the workshop relies on a structured taxonomy comparing human storytelling characteristics with Generative AI manifestations. Some factors seem overlapping, and in such cases, it is very difficult to find whether it is human-based or GAI generated.
+%Workshop Pedagogical Objective
+\subsubsection{Human Storytelling Factor}
+\begin{enumerate}
+    \item Lie 
+    \item Intentional deception or dishonesty
+    \item Recognize intentional malice in digital media
+    \item Simple Error
+    \item Memory lapse
+    \item Accidental mistake
+    \item Exaggration, or fluent and confident generation of non-factual details
+    \item Narrative Bias
+    \item Personal viewpoint / cultural perspective
+    \item Algorithmic dataset skew \& alignment bias
+    \item Separate human memory perspective from model bias
+\end{enumerate}
+
+\subsubsection{Human behind GAI, or GAI-supported human story telling}
+\begin{enumerate}
+    \item Intentional deception or dishonesty
+    \item Recognize intentional malice in digital media
+    \item Simple Error / Misinformation
+    \item Memory lapse or accidental mistake
+    \item Outdated training data / lookup error
+    \item Distinguish honest mistakes from system flaws
+    \item Fluent, confident generation of non-factual details
+    \item Identify plausible-sounding AI falsehoods
+    \item Narrative Bias
+    \item Personal viewpoint / cultural perspective
+    \item Algorithmic dataset skew \& alignment bias
+    \item Separate human memory perspective from model bias
+\end{enumerate}
+
+\subsubsection{ AI / Generative AI Manifestation}
+
+\begin{enumerate}
+    \item Simple Error, statistical
+    \item Memory lapse
+    \item Outdated training data
+    \item lookup error
+    \item Hallucination, including data fabrication
+    \item Fluent, confident generation of non-factual details
+    \item Algorithmic dataset skew
+    \item Alignment bias
+\end{enumerate}
+
+This taxonomy operationalizes philosophical theories of truth and speech act theory, translating abstract concepts into intuitive diagnostic tools for non-technical users.
+
+Web Applications and Future Implementation
+To support scalable implementation, the research team is deploying customized web applications that replace standard Google Forms. These web tools feature:
+Tailored User Interfaces: Accessible UI designs optimized for elderly participants.
+Finer Resolution Measurement: Automated data analysis engines that capture granular user ratings of text credibility, distortion severity, and emotional response.
+Ongoing Collaborator Recruitment: The project actively recruits student groups across Japanese universities (particularly in the Tokyo metropolitan area and Hiroshima) to expand pilot testing, validate educational materials, and refine non-alarmist AI ethics frameworks.
+
+
+
+
+\section{Proposal: intergenerational scale of AI literacy}
+
+The S-MAIL scale aims to evaluate self-perceived AI information literacy among older adults. In conjunction, a general senior information literacy scale is designed to assess statement evaluation, recognition of deceptive expressions, evidence verification, source checking, judgment suspension, and rationale explanation. Additionally, product rubrics assess artifact quality, while system logs capture verification, editing, and collaborative behaviors, providing an integrated framework across self-perception, learning outcomes, and behavioral processes.
+
+S-MAIL Scale Subscales and Draft Items
+
+Factor 1: AI Information Seeking Capability
+*C-Seeking 1: I attempt to utilize digital tools, such as the internet and AI, to address daily questions or health concerns.
+*C-Seeking 2: I try to construct clear prompts to elicit appropriate responses from AI regarding topics I wish to explore.
+*C-Seeking 3: I seek to select suitable AI tools or online functions for resolving challenges I encounter.
+*C-Seeking 4: I endeavor to research reliable health or local community information using AI tools in a safe manner.
+
+Factor 2: AI Information Critical Appraisal Capability
+*   C-Appraisal 1: I remain aware that AI-generated text or images may contain factual errors or unnatural hallucinations.
+*   C-Appraisal 2: I verify AI responses regarding health or history by comparing them against multiple reliable sources, such as official publications or books.
+*   C-Appraisal 3: I can objectively assess whether AI responses contain age-related biases or negative stereotypes.
+*   C-Appraisal 4: I critically consider the limitations of superficial AI safety claims rather than accepting corporate assurances without verification.
+*   C-Appraisal 5: I can evaluate statements or texts for indicators of deceptive communication, such as artificial urgency, overreliance on authority, vague evidence, or emotional manipulation.
+*C-Appraisal 6: When evaluating the trustworthiness of a statement, I attempt to explain my reasoning based on evidence, verifiability, potential conflicts of interest, and persuasive intent.
+Deceptive expression evaluation is positioned as a sub-domain of Factor 2 (AI Information Critical Appraisal Capability). Utilizing AI text, statements, messages, and solicitations, tasks assess whether participants identify credibility cues across six dimensions: 1) artificial urgency, 2) inappropriate authority references, 3) missing/unverifiable evidence, 4) emotional manipulation, 5) pressure for immediate financial or personal data disclosure, and 6) speaker intent or conflicts of interest.
+Pre/post evaluations present short text passages rated on tiered scales (e.g., trustworthy, caution advised, untrustworthy) along with open-ended or spoken rationales. This allows for the analysis of qualitative shifts in cue detection, evidence reliance, judgment suspension, and explainable reasoning, correlating findings with S-MAIL scores and workshop logs.
+
+Factor 3: AI Collaborative Editing Capability
+*   C-Creation 1: I view AI-generated drafts as preliminary starting points rather than finished products.
+*   C-Creation 2: I actively revise and customize AI text drafts to reflect my actual life experiences and personal narrative tone.
+*C-Creation 2: I revise and customize AI text drafts to better reflect my actual life experiences and personal narrative tone.
+*C-Creation 4: I utilize AI as a collaborative partner to assist in completing personal projects, such as autobiographies or activity plans.
+
+Factor 4: Understanding of AI Societal Impact
+*   C-Societal 1: I understand that AI systems collect and process personal data, user interaction logs, audio, and images as training data.
+C-Societal 2: I recognize that ultimate moral and social responsibility for actions or statements informed by AI output rests with human users, not the AI tool.
+*   C-Societal 3: I understand the risks associated with synthetic media (deepfakes) used for impersonation or mis-information, along with basic protective measures.
+*   C-Societal 4: I consider the dual-use nature of technology—balancing utility against potential biases or societal harms—in light of historical technological developments.
+
+Factor 5: AI Self-Efficacy
+*   C-Efficacy 1: I maintain autonomous judgment and critical thinking rather than relying uncritically on AI responses.
+*C-Efficacy 2: I feel capable of learning and adapting as new AI features or digital tools are introduced into daily life.
+*C-Efficacy 3: I consider that documenting my verification and correction processes may offer useful insights for information ethics education for younger generations.
+*C-Efficacy 4: I feel prepared to share insights regarding AI capabilities, limitations, and verification strategies with peers or younger individuals in my own words.
+
+
+\section{Proposal: workshop design}
+As described above, domestic and international AI literacy research primarily targets K-12 students around age 15 or computer science students, focusing heavily on prompt construction and software operation. In contrast, this study aims to connect lifelong learning among older adults in Japan with higher education students in Japan and France, drawing upon Japan's aging demographic context and historical experiences. This approach offers meaningful contributions to digital inclusion and AI literacy education. 
+
+The instructional core of this study relies on a three-stage workshop series designed around Computer-Supported Collaborative Learning (CSCL) principles. In Stage 1 (Narrative Production and AI Editing for Older Adults), senior participants utilize GAI tools to draft short autobiographical accounts, regional history logs, or personal reflections. Supported by web-standard applications with voice-input interfaces, older adults review initial GAI outputs, identify anachronistic errors or synthetic embellishments, and revise the text based on their lived memories. Crucially, seniors are instructed to intentionally retain or introduce specific controlled errors, producing narratives that test receivers' discernment abilities while eliminating senior technological anxiety through active editing mastery.
+In Stage 2 (Discernibility Training on Ego-Documents for University Students), the artifacts, error-correction logs, and craft proposals generated by older adults serve as authentic educational materials for higher education information ethics modules. University students in Japan and France evaluate these ego-documents—learning to distinguish between subjective memory variations, authentic historical facts, GAI hallucinations, and deliberate mis-information. This process exposes students to nuanced cultural context and local history while training critical skills in source checking, internal consistency analysis, and evidence-based explanation.
+In Stage 3 (Reciprocal Dialogue and Peer Feedback), evaluation results, reasoning rationales, and encouraging messages from university students are returned to the older adult creators. Seniors review student judgments, reflecting on how their narratives were interpreted and clarifying points of ambiguity. This intergenerational feedback loop establishes a mutual learning dynamic: older adults gain validation for their lived wisdom and active digital participation, while university students develop deep awareness of human agency, technological dual-use, and moral responsibility in AI-assisted communication.
+
+
+\section{Design of AI supports in workshops}
+Intergenerational Collaborative CSCL Model via AI Error-Correction Logs: This study treats older adults' AI hallucination correction logs as digital shared knowledge, examining a learning science design that encourages critical reflection on science, technology, and information ethics among university students.
+
+Additionally, by enabling mutual viewing, commenting, and re-editing of workshop artifacts—such as autobiographies, correction logs, labels, and physical craft proposals—between older adults and university students, the design allows participants to experience how their creations and learning processes contribute to another generation's learning. This exchange is positioned not merely as an opportunity for interaction, but as an element that enhances meaningful learning participation and supports sustained 
+motivation and peer feedback.
+
+Diversification of Educational Contexts and Generalizability: The curriculum will expand into multiple learning contexts beyond atomic bomb survivor testimonies in Hiroshima, incorporating oral histories, local history, disaster preparedness/evacuation experiences, and physical crafts. This approach addresses external validity within educational technology and learning sciences research.
+
+Minimizing Dependence on Specific Platforms: By developing and utilizing a Web-standard collaborative LA platform compliant with LTI standards, the project builds a research environment resilient to API changes or service terminations. The system supports switching between open-source and commercial LLMs as needed to ensure ongoing empirical testing throughout the project period.
+
+Addressing Cognitive and Physical Loads of Older Adults: Recognizing that fine text selection and keyboard input on smart devices can impose physical strain on older adults, the system incorporates tap-based interfaces and voice transcription. This reduces operational burden while accurately logging participant judgments and spoken reflections.
+
+Ethical consideration and Compliance
+
+
+\section{Examining Dataset Criteria in Workshops}
+
+\subsection{Synthetic narratives}
+
+NVIDIA has already published NVIDIA nemotron persona\cite{NVIDIA-nemotron}, 
+It claims that It partially reflects the culture in Hiroshima. It includes dialects, festivals, activities in Hiroshima. It should be warned that it is mere partial, however.
+
+Synthetic data is given to groups of the elderly in the first session as the subject of critical thinking and AI literacy to be examined trustworthiness, as well as instructions by example to ask them what sort of narratives are intended to be offered. The narratives from the first session will be presented to participants of student workshops to learn how to examine ego documents on Japanese culture and history. Students would learn to evaluate "ego documents" in historical contexts. 
+
+\subsection{Egodocuments}
+Egodocuments such as personal narratives and interviews are produced usually without professional reviews and examination with official documents, and thus often include mistakes, exaggerations, and concealment by personal reasons. Historians have argued toward establishment of evaluation criteria of egodocuments to reflect personal experiences in the historical descriptions. 
+
+The synthetic data is generated based on persona of Japanese venues of intended workshops which are extracted from the NVIDIA nemotron persona dataset. Then the synthetic narratives are generated based on the extracted datasets of synthetic persona with archives of national and municipal governments as references of historical facts. 
+
+Ethical Boundaries of Synthetic Persona Reconstruction of Hiroshima citizens. 
+
+\section{Discussion}
+Integrating generative AI into memory institutions requires balancing technological accessibility with rigorous community governance. By analyzing distortion mechanisms, framing refusal as an active design choice, synthesizing CARE and MAIL frameworks, and operationalizing a Right to Non-Datafication through a tiered methodology, this study provides a structured framework for historical stewardship.
+As a methodological limitation, this workshop framework is a proposal requiring further empirical validation through pilot implementations with archivists, educators, and survivor communities. Furthermore, adapting CARE principles from Indigenous data governance to local memory archives demands ongoing empirical calibration. Ultimately, determining the operational boundary between constraining and refusing GAI deployment depends on local context and on who holds authority over the historical record.
+
+Annual Implementation Plan follows.
+\subsection{Year 0 (2026): Current}
+
+We are now developing and examining an evaluation scale of AI literacy (SMAIL) and web apps to be used in the workshop. The detail of SMAIL will be in the next section.
+Preliminary synthetic datasets are under examination.
+Web apps will support the elderly narrative production and the student evaluation of mis/dis-information to facilitate workshops. Preliminary workshops examine prototypes of the apps. 
+
+\subsection{Year 1 (2027)}
+
+Implementation of Quasi-Experimental Design: Domestic older adults and university students will participate in trials comparing intervention conditions: AI use only, AI use with verification support, and AI use with verification support plus intergenerational collaborative learning.
+\begin{itemize}
+    \item Condition A (AI Only): Participants conduct autobiographical drafting or information tasks using standard AI chat interfaces.
+    \item Condition B (AI + Verification Support): Participants receive prompts indicating potential AI hallucinations and perform verification using fact-checking worksheets.
+    \item Condition C (AI + Verification Support + Intergenerational Learning): Building on Condition B, university students review older adults' correction logs and content, returning comments and evaluation rationale to form an intergenerational learning loop.
+
+\end{itemize}
+
+Intervention groups will undergo a three-session workshop structure. 
+\begin{itemize}
+    \item Session 1: Older adults use AI support to draft short texts, image descriptions, labels, or craft ideas blending authentic experiences with intentional errors based on personal history or regional memory. 
+    \item Session 2: University students review these materials, working in groups to evaluate authenticity based on sources, logical consistency, AI-like phrasing, and narrative credibility. 
+    \item Session 3: Evaluation results and rationale are returned to older adults for verification and joint reflection on why certain items were correctly or incorrectly classified. 
+    
+\end{itemize}
+This reciprocal exchange allows older adults to see their work utilized in youth learning while university students experience the complexities and responsibilities of information evaluation.
+
+Prior to reviewing content created by older adults, university students receive orientation on handling ego-documents—materials reflecting personal experiences and memories, such as diaries, letters, oral history, or local accounts. Guidance emphasizes that while ego-documents contain subjective perspective, memory variations, and selective narration, they provide essential context regarding lived experiences. Students are instructed to distinguish between respecting personal narratives and evaluating AI-altered statements, unverified factual claims, or intentionally embedded errors, providing respectful, evidence-based feedback.
+
+Workshops utilize large-screen tablet computers tailored for ease of operation. On-screen actions, selections, edits, comments, and spoken notes are recorded as time-series data for learning analytics. To prevent operational fatigue, dedicated support staff are present to assist with device handling, input support, and ensuring data collection remains within consented boundaries. Support staff do not substitute participant judgment, preserving participant autonomy while maintaining data integrity and ethical compliance.
+
+Pre- and post-intervention evaluations are administered during older adult workshops. Tasks assess statement reliability, referencing features common in deceptive communication, such as artificial urgency, excessive authority claims, vague evidence, emotional manipulation, or pressure to act quickly. Participants explain their judgment rationale, capturing shifts in critical evaluation abilities regarding misleading information and deceptive messaging.
+
+\subsubsection{Curriculum Design Using Controlled Hallucinations} 
+To enhance measurement precision, instructional materials include calibrated, intentional misinformation approved by institutional review boards. Misinformation strictly avoids topics involving health, safety, finance, or medical advice. Spontaneous AI hallucinations and designed instructional errors are logged and analyzed separately.
+
+Activities using controlled hallucinations prioritize participant protection under institutional review board approval from the institution where one of the authors of the paper is affiliated. Applications detail objectives, target demographics, instructional materials, error ranges, data collection scope, consent procedures, withdrawal rights, data retention, and inter-institutional sharing. Debriefing sessions follow all workshops to clarify instructional goals and ensure participants do not carry synthetic errors into daily life. Participation is voluntary, with clear options for withdrawal without penalty. Collected data (logs, audio transcripts, artifacts) are pseudonymized, stored securely, and processed in compliance with GDPR and Japanese privacy legislation under formal DPAs.
+Evaluation of S-MAIL Scale Structural Validity: Year 2 trial data will be used to assess factor structure fit, refining or removing items as needed. The senior information literacy scale will also be evaluated for reliability, content validity, and sensitivity to pre/post changes.
+
+\subsection{Year 2 (2029)}
+
+Execution of Comparative Trials would be conducted in Japan, 40 older adults and 60 university students will participate, alongside approximately 150 university students in France. Content created by older Japanese adults (autobiographies, correction logs, labels, craft plans) will be presented to both student cohorts to compare authenticity evaluations, source verification, handling of ego-documents, and detection of deceptive expressions.
+
+Content presented to French students will undergo professional translation and native check, preserving educational intent, regional context, designed mis-information, and subtle linguistic cues. This ensures evaluation tasks reflect information literacy rather than language comprehension barriers.
+
+French students will receive orientation regarding the nature of ego-documents from Japanese contexts. Guidance will help students distinguish between verifying factual claims and respecting cultural/personal narrative expressions.
+
+For French students, these materials also provide exposure to Japanese local history, disaster experiences, and cultural traditions. Rather than testing domain knowledge, evaluation focuses on how students verify background context, respect narrative framing, and differentiate verifiable statements from personal expressions.
+
+Aligned with PISA reading literacy dimensions (accessing, understanding, integrating, evaluating text), student tasks involve identifying fact claims, personal expressions, AI alterations, and designed errors. Assessment requires detailing source references, rationale for doubt, and handling of conflicting information.
+
+Comparative Analysis of Student Tasks: Evaluations by Japanese and French students will be compared using PISA-adapted rubrics measuring information retrieval, text comprehension, integration, quality/credibility appraisal, inconsistency detection, and evidence-based explanation. Analysis focuses on judgment accuracy, reasoning quality, ego-document handling, and deceptive expression awareness.
+
+Given cultural and historical background differences, simple accuracy comparisons between student groups are inappropriate. Primary metrics focus on pre/post change within cohorts and qualitative/quantitative shifts in judgment processes (source checking, evidence use, judgment suspension, anomaly detection). Culturally dependent items and cross-cultural skill indicators will be separated during analysis to ensure fair interpretation.
+
+\subsubsection{Multilevel Analysis Using Covariates}
+
+Baseline variations in interest (history, local memory, craft) or prior information literacy will be incorporated as covariates in Hierarchical Linear Models (HLM) and Linear Mixed-Effects Models (LMM) to evaluate educational intervention effects.
+
+\subsection{Year 4: Multilingual Web Publication of Evaluation Scale and Workshop Curriculum Package}
+
+Publication of S-MAIL-Pack Standard Curriculum Package is planned. A comprehensive open package comprising senior lesson plans, university ethics modules, multilingual worksheets, S-MAIL scale forms, senior information literacy scales, deceptive expression tasks, PISA-adapted student evaluation rubrics, and LTI log extraction engines will be made publicly available online.
+Distribution of FD Tutorials for Instructional Reproducibility: To support adaptation by educators worldwide, classroom simulation videos, tutorials, and assessment indicators will be published online.
+
+
+\section*{\uppercase{Acknowledgements}}
+
+%Should be placed before the references section without numbering. To do so please use the following command:
+%\textit{$\backslash$section*\{ACKNOWLEDGEMENTS\}}
+\begin{itemize}
+  \item \textbf{Conflicts of Interest:} The authors have no conflicts of interest or competing interests to declare in the context of this paper.
+  \item \textbf{Financial and other Support:} This work is partically supported by JSPS-KAKENHI 24K00006.
+  \item \textbf{Author Contributions:} The authors contributed equally.
+%  \item \textbf{Data Sharing:} A dataset was generated and analyzed during the current study, available at $<$url$>$.
+  \item \textbf{AI Tools:} The paper used AI tools for text correction purposes only.
+  \item \textbf{Authors Contribution:} All the authors contributed equally and their names were listed in alphabetical order.
+\end{itemize}
+
+
+
+
+
+\bibliographystyle{apalike}
+\bibliography{example}
+\end{document}
+
